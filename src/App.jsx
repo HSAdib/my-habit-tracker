@@ -547,12 +547,11 @@ export default function App() {
     setShowQuickAddHabitModal(true);
   };
 
-  /** Update goal steps (1–99) for the currently inspected habit and persist. */
+  /** Update goal steps (>= 1) for the currently inspected habit and persist. */
   const updateViewingHabitSteps = (rawVal) => {
     if (!viewingHabitMap) return;
     let val = parseInt(rawVal);
     if (isNaN(val) || val < 1) val = 1;
-    if (val > 99) val = 99;
     setTempGoalVal(val);
     const nc = {
       ...habitConfigs,
@@ -4179,19 +4178,17 @@ export default function App() {
                         <input
                           type="number"
                           min="1"
-                          max="99"
                           value={tempGoalVal}
                           onChange={(e) => setTempGoalVal(e.target.value)}
                           onBlur={() => updateViewingHabitSteps(tempGoalVal)}
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') e.currentTarget.blur();
                           }}
-                          className="w-8 text-center text-xs font-black tabular-nums bg-transparent focus:outline-none focus:text-emerald-500 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                          className="w-12 text-center text-xs font-black tabular-nums bg-transparent focus:outline-none focus:text-emerald-500 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                         />
                         <button
                           type="button"
                           onClick={() => updateViewingHabitSteps((parseInt(tempGoalVal) || 1) + 1)}
-                          disabled={(parseInt(tempGoalVal) || 1) >= 99}
                           className={`w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-black disabled:opacity-30 ${theme === 'dark' ? 'bg-slate-800 text-slate-300 hover:text-white' : 'bg-slate-100 text-slate-600'}`}
                         >
                           +
@@ -4256,7 +4253,6 @@ export default function App() {
                       <input
                         type="number"
                         min="1"
-                        max="99"
                         value={tempGoalVal}
                         onChange={(e) => setTempGoalVal(e.target.value)}
                         onBlur={() => updateViewingHabitSteps(tempGoalVal)}
@@ -4268,7 +4264,6 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => updateViewingHabitSteps((parseInt(tempGoalVal) || 1) + 1)}
-                        disabled={(parseInt(tempGoalVal) || 1) >= 99}
                         title="Increase goal steps"
                         className={`w-8 h-full flex items-center justify-center text-xs font-black transition-colors disabled:opacity-30 ${theme === 'dark' ? 'text-slate-400 hover:text-white hover:bg-slate-700' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-200/70'}`}
                       >
@@ -5318,16 +5313,14 @@ export default function App() {
                       <input
                         type="number"
                         min="1"
-                        max="99"
                         value={quickHabitDraft.steps}
-                        onChange={(e) => setQuickHabitDraft((prev) => ({ ...prev, steps: Math.max(1, Math.min(99, parseInt(e.target.value) || 1)) }))}
+                        onChange={(e) => setQuickHabitDraft((prev) => ({ ...prev, steps: Math.max(1, parseInt(e.target.value) || 1) }))}
                         title="Custom goal steps"
-                        className={`w-9 h-full text-center text-xs font-black tabular-nums bg-transparent focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}
+                        className={`w-12 h-full text-center text-xs font-black tabular-nums bg-transparent focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}
                       />
                       <button
                         type="button"
-                        onClick={() => setQuickHabitDraft((prev) => ({ ...prev, steps: Math.min(99, prev.steps + 1) }))}
-                        disabled={quickHabitDraft.steps >= 99}
+                        onClick={() => setQuickHabitDraft((prev) => ({ ...prev, steps: prev.steps + 1 }))}
                         title="Increase steps"
                         className={`w-7 h-full flex items-center justify-center text-xs font-black transition-colors disabled:opacity-30 ${theme === 'dark' ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'}`}
                       >
